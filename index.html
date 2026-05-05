@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Santiago — Developer</title>
+  <title>Santiago | React Native Developer</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background: #0a0a0a;
+      background-color: #0a0a0a;
       color: #f0f0f0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
       padding: 60px 24px;
       max-width: 680px;
       margin: 0 auto;
+      line-height: 1.6;
     }
     .ascii {
       color: #1a1a1a;
@@ -23,50 +23,27 @@
       font-family: 'Courier New', monospace;
       user-select: none;
     }
-    .header { margin-bottom: 56px; }
-    .name { font-size: 34px; font-weight: 600; letter-spacing: -1px; margin-bottom: 6px; color: #f0f0f0; }
+    .section { margin-bottom: 56px; }
+    h1 { font-size: 34px; font-weight: 600; letter-spacing: -1px; color: #ffffff; margin-bottom: 6px; }
     .role { font-size: 15px; color: #555; margin-bottom: 24px; }
     .bio { font-size: 15px; color: #777; line-height: 1.75; max-width: 480px; }
-    .section { margin-bottom: 56px; }
-    .section-label {
-      font-size: 11px; letter-spacing: 3px; color: #333;
-      text-transform: uppercase; margin-bottom: 16px;
-    }
-    .stack { display: flex; gap: 8px; flex-wrap: wrap; }
-    .stack-item {
-      font-size: 12px; color: #555; background: #111;
-      padding: 4px 10px; border-radius: 6px;
-    }
-    .card {
-      border: 0.5px solid #1a1a1a; border-radius: 12px;
-      padding: 24px; margin-bottom: 14px;
-    }
-    .card-header {
-      display: flex; justify-content: space-between;
-      align-items: flex-start; margin-bottom: 10px;
-    }
-    .card-name { font-size: 16px; font-weight: 500; color: #f0f0f0; }
-    .card-tag {
-      font-size: 10px; letter-spacing: 2px; color: #333;
-      text-transform: uppercase; border: 0.5px solid #1e1e1e;
-      padding: 4px 10px; border-radius: 20px;
-    }
-    .card-desc { font-size: 14px; color: #555; line-height: 1.65; margin-bottom: 14px; }
-    .card-process {
-      border-top: 0.5px solid #1a1a1a; padding-top: 14px; margin-bottom: 14px;
-    }
-    .process-label {
-      font-size: 11px; letter-spacing: 2px; color: #2a2a2a;
-      text-transform: uppercase; margin-bottom: 8px;
-    }
+    h2 { font-size: 11px; letter-spacing: 3px; color: #333; text-transform: uppercase; margin-bottom: 16px; font-weight: 400; }
+    .stack-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .stack-item { font-size: 12px; color: #555; background: #111; padding: 4px 10px; border-radius: 6px; }
+    .project { border: 0.5px solid #1a1a1a; border-radius: 12px; padding: 24px; margin-bottom: 14px; }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .project-name { font-size: 16px; font-weight: 500; color: #f0f0f0; }
+    .project-tag { font-size: 10px; letter-spacing: 2px; color: #333; text-transform: uppercase; border: 0.5px solid #1e1e1e; padding: 4px 10px; border-radius: 20px; }
+    .project-desc { font-size: 14px; color: #555; line-height: 1.65; margin-bottom: 14px; }
+    .project-process { border-top: 0.5px solid #1a1a1a; padding-top: 14px; margin-bottom: 14px; }
+    .process-label { font-size: 11px; letter-spacing: 2px; color: #2a2a2a; text-transform: uppercase; margin-bottom: 8px; }
     .process-text { font-size: 13px; color: #444; line-height: 1.65; }
-    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tag {
-      font-size: 11px; color: #444; background: #111;
-      padding: 3px 8px; border-radius: 5px;
-    }
-    .links { display: flex; gap: 24px; }
-    .link { font-size: 14px; color: #444; text-decoration: none; transition: color 0.2s; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tag { font-size: 11px; color: #444; background: #111; padding: 3px 8px; border-radius: 5px; }
+    .project-link { font-size: 12px; color: #444; text-decoration: none; border-bottom: 0.5px solid #222; padding-bottom: 1px; }
+    .project-link:hover { color: #f0f0f0; border-color: #444; }
+    .contact-links { display: flex; gap: 24px; }
+    .link { font-size: 14px; color: #444; text-decoration: none; }
     .link:hover { color: #f0f0f0; }
     .footer { border-top: 0.5px solid #111; padding-top: 20px; }
     .footer-text { font-size: 12px; color: #222; }
@@ -83,21 +60,21 @@
   }                          //  &#8801;
   </pre>
 
-  <div class="header">
-    <h1 class="name">Santiago</h1>
-    <p class="role">Mobile & Web Developer</p>
+  <div class="section">
+    <h1>Santiago</h1>
+    <p class="role">React Native & Fullstack Developer</p>
     <p class="bio">
-      Desarrollador autodidacta con enfoque en crear productos digitales con identidad propia.
-      Trabajo bien solo y me adapto fácilmente a equipos. Mi proceso combina creatividad con
-      resolución práctica de problemas: cuando algo no funciona, lo descompongo hasta entenderlo
-      y construyo la solución desde ahí. Construyo apps móviles, servidores e interfaces que
-      resuelven problemas reales con código limpio y decisiones de diseño deliberadas.
+      Self-taught developer focused on building real-world mobile applications with strong identities.
+      I work well independently and adapt easily to teams. My process combines creativity with
+      practical problem-solving: when something breaks, I break it down until I understand it
+      and build the solution from there. I build mobile apps, servers and interfaces that solve
+      real problems with clean code and deliberate design decisions.
     </p>
   </div>
 
   <div class="section">
-    <p class="section-label">Stack</p>
-    <div class="stack">
+    <h2>Stack</h2>
+    <div class="stack-list">
       <span class="stack-item">React Native</span>
       <span class="stack-item">Expo</span>
       <span class="stack-item">Node.js</span>
@@ -106,29 +83,29 @@
       <span class="stack-item">Supabase</span>
       <span class="stack-item">REST APIs</span>
       <span class="stack-item">Git</span>
+      <span class="stack-item">AI (LLMs)</span>
     </div>
   </div>
 
   <div class="section">
-    <p class="section-label">Proyectos</p>
+    <h2>Projects</h2>
 
-    <div class="card">
-      <div class="card-header">
-        <span class="card-name">Daily Noise</span>
-        <span class="card-tag">Mobile App</span>
+    <div class="project">
+      <div class="project-header">
+        <span class="project-name">Daily Noise</span>
+        <span class="project-tag">Mobile App</span>
       </div>
-      <p class="card-desc">
-        App de descubrimiento musical diario con IA personalizada. Recomienda un artista nuevo
-        cada día basado en los gustos del usuario usando Groq AI y Last.fm API. Incluye sistema
-        de swipe para entrenar el algoritmo.
+      <p class="project-desc">
+        AI-powered music discovery app that recommends a new artist every day based on user preferences.
+        Includes a Tinder-style swipe system to train the recommendation algorithm.
       </p>
-      <div class="card-process">
-        <p class="process-label">Proceso</p>
+      <div class="project-process">
+        <p class="process-label">Process</p>
         <p class="process-text">
-          Arrancó como un MVP con datos hardcodeados. El primer reto fue integrar Spotify, cuya API
-          resultó muy restrictiva para apps móviles. La solución fue migrar a Last.fm y construir
-          un servidor propio en Node.js que actúa como intermediario. Luego se integró Groq AI para
-          personalizar las recomendaciones según el historial de cada usuario.
+          Started as an MVP with hardcoded data. The first challenge was integrating Spotify,
+          whose API proved too restrictive for mobile apps. Migrated to Last.fm and built a
+          custom Node.js server as an intermediary. Then integrated Groq AI to personalize
+          recommendations based on each user's history.
         </p>
       </div>
       <div class="tags">
@@ -139,25 +116,26 @@
         <span class="tag">Last.fm API</span>
         <span class="tag">Render</span>
       </div>
+      <a class="project-link" href="https://github.com/lobodasein-cmd/daily-noise" target="_blank">GitHub →</a>
     </div>
 
-    <div class="card">
-      <div class="card-header">
-        <span class="card-name">Ágora</span>
-        <span class="card-tag">En desarrollo</span>
+    <div class="project">
+      <div class="project-header">
+        <span class="project-name">Ágora</span>
+        <span class="project-tag">Mobile App</span>
       </div>
-      <p class="card-desc">
-        Red social filosófica donde filósofos históricos tienen perfiles activos con IA y publican
-        pensamientos basados en su obra real. Los usuarios debaten, votan y conectan desde una
-        base filosófica accesible para cualquier persona.
+      <p class="project-desc">
+        Philosophical social network where historical thinkers have active AI-powered profiles
+        and publish thoughts based on their real work. Users debate, vote and connect from
+        an accessible philosophical base.
       </p>
-      <div class="card-process">
-        <p class="process-label">Proceso</p>
+      <div class="project-process">
+        <p class="process-label">Process</p>
         <p class="process-text">
-          El reto principal fue diseñar un sistema de autenticación y base de datos que soporte
-          tanto perfiles reales como perfiles de IA. Se resolvió con Supabase y Row Level Security
-          para controlar el acceso. La lógica de los filósofos con IA se construyó sobre Groq,
-          generando publicaciones coherentes con la obra real de cada pensador.
+          The main challenge was designing an authentication and database system that supports
+          both real user profiles and AI profiles. Solved with Supabase and Row Level Security
+          for access control. The philosopher AI logic was built on Groq, generating posts
+          coherent with each thinker's real work. A cron job publishes automatically every 6 hours.
         </p>
       </div>
       <div class="tags">
@@ -167,20 +145,21 @@
         <span class="tag">Groq AI</span>
         <span class="tag">Expo</span>
       </div>
+      <a class="project-link" href="https://github.com/lobodasein-cmd/agora-app" target="_blank">GitHub →</a>
     </div>
 
   </div>
 
   <div class="section">
-    <p class="section-label">Contacto</p>
-    <div class="links">
+    <h2>Contact</h2>
+    <div class="contact-links">
       <a class="link" href="https://github.com/lobodasein-cmd" target="_blank">GitHub</a>
       <a class="link" href="mailto:lobodasein@gmail.com">Email</a>
     </div>
   </div>
 
   <div class="footer">
-    <p class="footer-text">2026 · construido desde cero</p>
+    <p class="footer-text">2026 · built from scratch</p>
   </div>
 
 </body>
